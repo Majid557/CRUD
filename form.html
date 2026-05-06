@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Form</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 2rem; }
+
+    h2 { margin-bottom: 1.5rem; font-size: 22px; }
+
+    /* Table card */
+    .card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+    .card-header h3 { font-size: 18px; font-weight: 600; }
+
+    /* Buttons */
+    button { cursor: pointer; font-size: 14px; padding: 7px 14px; border-radius: 6px; border: 1px solid #ccc; background: #fff; }
+    button:hover { background: #f0f0f0; }
+    .btn-primary { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+    .btn-primary:hover { background: #4338ca; }
+    .btn-edit { background: #e0f0ff; color: #1565c0; border: none; }
+    .btn-del  { background: #ffe0e0; color: #c62828; border: none; }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { text-align: left; font-size: 13px; color: #666; border-bottom: 1px solid #eee; padding: 8px 10px; }
+    td { padding: 10px; border-bottom: 1px solid #eee; }
+    tr:last-child td { border-bottom: none; }
+    .empty { text-align: center; color: #aaa; padding: 2rem; }
+    .action-cell { display: flex; gap: 6px; }
+
+    /* Modal overlay */
+    .modal-bg {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.45);
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 10px;
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+    .modal-header h3 { font-size: 18px; font-weight: 600; }
+    .modal-close { background: none; border: none; font-size: 22px; cursor: pointer; color: #888; }
+    .modal-close:hover { color: #333; }
+
+    /* Form fields */
+    .m-field { margin-bottom: 14px; }
+    .m-field label { display: block; font-size: 13px; color: #555; margin-bottom: 5px; }
+    .m-field input {
+      width: 100%; padding: 8px 10px; font-size: 14px;
+      border: 1px solid #ccc; border-radius: 6px; outline: none;
+    }
+    .m-field input:focus { border-color: #4f46e5; }
+    .m-field input.invalid { border-color: #e53935; }
+    .error-msg { font-size: 12px; color: #e53935; display: none; margin-top: 4px; }
+    .error-msg.show { display: block; }
+
+    .btn-row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 1.25rem; }
+  </style>
+</head>
+<body>
+
+<h2>Enter Fields</h2>
+
+<!-- Table Card -->
+<div class="card">
+  <div class="card-header">
+    <h3>Students</h3>
+    <button class="btn-primary" onclick="openModal()">+ Enter data</button>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Father Name</th>
+        <th>CNIC</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody">
+      <tr><td colspan="5" class="empty">No students yet. Click "Enter data" to begin.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Modal -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Add Student</h3>
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="m-field">
+      <label for="m_id">ID</label>
+      <input type="text" id="m_id" placeholder="e.g. S001">
+      <span class="error-msg" id="err_id">ID is required and must be unique.</span>
+    </div>
+
+    <div class="m-field">
+      <label for="m_name">Name</label>
+      <input type="text" id="m_name" placeholder="Full name">
+      <span class="error-msg" id="err_name">Name is required (letters only).</span>
+    </div>
+
+    <div class="m-field">
+      <label for="m_fname">Father Name</label>
+      <input type="text" id="m_fname" placeholder="Father's full name">
+      <span class="error-msg" id="err_fname">Father name is required (letters only).</span>
+    </div>
+
+    <div class="m-field">
+      <label for="m_cnic">CNIC</label>
+      <input type="text" id="m_cnic" placeholder="XXXXX-XXXXXXX-X" maxlength="15">
+      <span class="error-msg" id="err_cnic">CNIC must be in format XXXXX-XXXXXXX-X.</span>
+    </div>
+
+    <div class="btn-row">
+      <button onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" onclick="submitModal()" id="submitBtn">Save</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
+<script src="function.js"></script>
